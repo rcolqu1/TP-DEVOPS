@@ -1,0 +1,24 @@
+{
+  "device": "mikrotik-homelab",
+  "routeros": "7.25.2",
+  "management_ip": "192.168.20.1",
+  "interfaces": [
+    {
+      "name": "ether2",
+      "type": "ether",
+      "mtu": 1500,
+      "role": "WAN",
+      "address": "192.168.100.220/24",
+      "network": "192.168.100.0"
+    },
+    {
+      "name": "ether3",
+      "type": "ether",
+      "mtu": 1500,
+      "role": "LAN",
+      "address": "192.168.20.1/24",
+      "network": "192.168.20.0"
+    }
+  ],
+  "enabled": true
+}
