@@ -21,7 +21,7 @@ concurrency:
 jobs:
   verificar:
     name: Validar MikroTik
-    runs-on: [self-hosted, Windows, X64, RC07]
+    runs-on: [self-hosted, Windows, X64]
     timeout-minutes: 5
 
     steps:
