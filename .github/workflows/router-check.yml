@@ -1,0 +1,22 @@
+
+name: MikroTik Router Check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: [self-hosted, Windows, X64]
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v5
+
+      - name: Verificar interfaces MikroTik
+        shell: powershell
+        run: |
+          Set-ExecutionPolicy -Scope Process Bypass -Force
+          .\scripts\verificar-mikrotik.ps1
