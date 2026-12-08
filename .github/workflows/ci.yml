@@ -1,0 +1,28 @@
+
+name: HomeLab CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Validar archivo JSON
+        run: |
+          python3 -m json.tool config/mikrotik.json > /dev/null
+          echo "JSON valido"
+
+      - name: Verificar interfaces
+        run: |
+          grep -q '"role": "WAN"' config/mikrotik.json
+          grep -q '"role": "LAN"' config/mikrotik.json
+          echo "Interfaces WAN y LAN detectadas"
+
+      - name: Resultado final
+        run: echo "HOMELAB CI EXITOSO"
