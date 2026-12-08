@@ -23,6 +23,11 @@ jobs:
           grep -q '"role": "WAN"' config/mikrotik.json
           grep -q '"role": "LAN"' config/mikrotik.json
           echo "Interfaces WAN y LAN detectadas"
+          
+      - name: API REST externa
+        run: |
+          curl -fsS https://jsonplaceholder.typicode.com/posts/1
+          echo "Consulta REST exitosa"
 
       - name: Resultado final
         run: echo "HOMELAB CI EXITOSO"
