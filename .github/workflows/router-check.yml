@@ -3,13 +3,26 @@ name: MikroTik Router Check
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'config/mikrotik.json'
+      - 'scripts/verificar-mikrotik.ps1'
+      - '.github/workflows/router-check.yml'
 
 permissions:
   contents: read
 
+concurrency:
+  group: mikrotik-router-check
+  cancel-in-progress: false
+
 jobs:
   verificar:
-    runs-on: [self-hosted, Windows, X64]
+    name: Validar MikroTik
+    runs-on: [self-hosted, Windows, X64, RC07]
+    timeout-minutes: 5
 
     steps:
       - name: Descargar repositorio
@@ -18,5 +31,9 @@ jobs:
       - name: Verificar interfaces MikroTik
         shell: powershell
         run: |
+          $ErrorActionPreference = "Stop"
           Set-ExecutionPolicy -Scope Process Bypass -Force
-          .\scripts\verificar-mikrotik.ps1
+          & ".\scripts\verificar-mikrotik.ps1"
+          if ($LASTEXITCODE -ne 0) {
+            throw "La verificacion del MikroTik fallo."
+          }
