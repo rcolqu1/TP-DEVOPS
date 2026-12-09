@@ -14,10 +14,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: mikrotik-router-check
-  cancel-in-progress: false
-
 jobs:
   verificar:
     name: Validar MikroTik
