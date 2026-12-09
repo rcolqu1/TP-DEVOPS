@@ -24,12 +24,26 @@ jobs:
       - name: Descargar repositorio
         uses: actions/checkout@v5
 
+      - name: Diagnosticar SSH
+        shell: powershell
+        run: |
+          Write-Host "=== IDENTIDAD DEL RUNNER ==="
+          whoami
+
+          Write-Host "=== PERMISOS DE LA CLAVE ==="
+          icacls "C:\actions-runner\tp-devops_ed25519"
+
+          Write-Host "=== PROPIETARIO Y ACCESOS ==="
+          Get-Acl "C:\actions-runner\tp-devops_ed25519" | Format-List Owner,AccessToString
+
       - name: Verificar interfaces MikroTik
         shell: powershell
         run: |
           $ErrorActionPreference = "Stop"
           Set-ExecutionPolicy -Scope Process Bypass -Force
+
           & ".\scripts\verificar-mikrotik.ps1"
+
           if ($LASTEXITCODE -ne 0) {
             throw "La verificacion del MikroTik fallo."
           }
