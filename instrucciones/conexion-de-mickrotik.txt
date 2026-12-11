@@ -1,6 +1,4 @@
-PROYECTO: TP-DEVOPS
-DISPOSITIVO: mikrotik-homelab
-ACCION: consulta
-MENSAJE: Primera comunicacion entre GitHub y MikroTik
-MODIFICADO: PARA VER SI FUNCIONA LA MOD 2026
-Hola Romina
+PROYECTO: FINAL-DEVOPS
+DISPOSITIVO: mikrotik- CASERO MOTHERBOARD ASUS
+ACCION: Envio de mensaje
+MENSAJE: Hola MIKROTIK !!
