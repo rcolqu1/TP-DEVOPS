@@ -21,7 +21,10 @@
             margin: auto;
         }
         h1 { color: #38bdf8; }
-        .status { color: #4ade80; }
+        #router-status {
+            font-weight: bold;
+            margin: 20px 0;
+        }
     </style>
 </head>
 <body>
@@ -34,11 +37,30 @@
 
         <p>CI: Validación del repositorio</p>
         <p>Infraestructura: MikroTik</p>
-        <p>CD: Publicación automática con GitHub Pages</p>
+
+        <h3>Estado de infraestructura</h3>
+        <p id="router-status">Consultando estado...</p>
 
         <hr>
-        <p class="status">Pipeline DevOps integrado</p>
-        <p>Router Check exitoso → Deploy automático</p>
+        <p>CD: GitHub Pages</p>
+        <p>Publicación automática después del Router Check.</p>
     </div>
+
+    <script>
+        fetch('./status.json?t=' + Date.now())
+            .then(response => {
+                if (!response.ok) throw new Error('Sin información');
+                return response.json();
+            })
+            .then(data => {
+                const status = document.getElementById('router-status');
+                status.textContent = data.status + ': ' + data.message;
+                status.style.color = data.color;
+            })
+            .catch(() => {
+                document.getElementById('router-status').textContent =
+                    'Sin información de validación todavía.';
+            });
+    </script>
 </body>
 </html>
